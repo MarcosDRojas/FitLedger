@@ -1,5 +1,6 @@
 package com.fitledger.exercise;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,9 +26,10 @@ class ExerciseControllerTest {
 
     @Test
     void searchByMuscleReturnsMatches() {
-        ResponseEntity<Exercise[]> response = restTemplate.getForEntity("/api/exercises?muscle=abdominals", Exercise[].class);
+        ResponseEntity<JsonNode> response = restTemplate.getForEntity("/api/exercises?muscle=abdominals", JsonNode.class);
 
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
-        assertThat(response.getBody()).isNotEmpty();
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().get("content")).isNotEmpty();
     }
 }

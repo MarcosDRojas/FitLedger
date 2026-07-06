@@ -53,6 +53,8 @@ public class Exercise {
     @Column(name = "image_path")
     private List<String> images = new ArrayList<>();
 
+    private Long createdByUserId;
+
     protected Exercise() {
         // required by JPA
     }
@@ -143,5 +145,13 @@ public class Exercise {
 
     public void setImages(List<String> images) {
         this.images = images;
+    }
+
+    public Long getCreatedByUserId() {
+        return createdByUserId;
+    }
+
+    public void setCreatedByUserId(Long createdByUserId) {
+        this.createdByUserId = createdByUserId;
     }
 }
